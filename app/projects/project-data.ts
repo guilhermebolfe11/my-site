@@ -19,6 +19,7 @@ export interface Project {
   description: LocalizedText;
   url: string;
   technologies: Technology[];
+  featured?: boolean;
 }
 
 export const projects: Project[] = [
@@ -29,6 +30,7 @@ export const projects: Project[] = [
     },
     title: { en: "Patterns", "pt-BR": "Patterns" },
     url: "https://github.com/guilhermebolfe11/patterns",
+    featured: true,
     technologies: [
       { name: "TypeScript", icon: SiTypescript },
       { name: "C#", icon: PiFileCSharp },
@@ -56,6 +58,7 @@ export const projects: Project[] = [
       "pt-BR": "API de Rastreamento de Acessos",
     },
     url: "https://github.com/guilhermebolfe11/challenge1",
+    featured: true,
     technologies: [
       { name: "TypeScript", icon: SiTypescript },
       { name: "Node.js", icon: FaNodeJs },

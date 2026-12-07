@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getContent } from "./config";
-import { getLocale } from "./i18n";
+import { TechnologyList } from "./components/technology-list";
+import { getLocale, type Locale } from "./i18n";
+import { projects } from "./projects/project-data";
+import { works } from "./works/work-data";
 
 interface HomeContent {
   title: string;
@@ -12,42 +14,61 @@ interface HomeContent {
   projects: string;
   about: string;
   focus: string;
+  experience: string;
+  experienceSince: string;
+  currentRole: string;
+  selectedProjects: string;
+  projectsIntro: string;
+  viewProject: string;
+  viewAllProjects: string;
 }
 
-const getHomeContent = (locale: string) => {
-  const content: HomeContent = {
+const homeContent: Record<Locale, HomeContent> = {
+  en: {
     title: "Hi, I'm Guilherme.",
     role: "Senior Software Engineer focused on backend, APIs, and cloud systems.",
     intro:
-      "I build reliable software with Node.js and TypeScript, turning complex problems into clear, maintainable solutions.",
+      "I build APIs and backend systems with C#/.NET, Node.js, and TypeScript, focusing on maintainable software and solving real problems. C# is a major part of my work at Stone.",
     story:
       "I discovered programming at 13 in a web design course in Prudentópolis, Brazil. At 17, I moved to Alegrete to study Software Engineering at UNIPAMPA. That journey shaped how I work today: with curiosity, a collaborative mindset, and a focus on solving real problems.",
     contact: "Get in touch",
     projects: "Explore projects",
     about: "Areas of focus",
     focus: "Backend engineering · API design · Cloud systems",
-  };
-
-  const translate: Record<string, Partial<HomeContent>> = {
-    "pt-BR": {
-      title: "Olá, sou Guilherme.",
-      role: "Engenheiro de Software Sênior com foco em backend, APIs e sistemas em nuvem.",
-      intro:
-        "Desenvolvo software confiável com Node.js e TypeScript, transformando problemas complexos em soluções claras e fáceis de manter.",
-      story:
-        "Conheci a programação aos 13 anos, em um curso de web design em Prudentópolis. Aos 17, me mudei para Alegrete para estudar Engenharia de Software na UNIPAMPA. Essa trajetória moldou meu jeito de trabalhar: com curiosidade, colaboração e foco em resolver problemas reais.",
-      contact: "Entre em contato",
-      projects: "Ver projetos",
-      about: "Áreas de atuação",
-      focus: "Engenharia backend · Design de APIs · Sistemas em nuvem",
-    },
-  };
-
-  return getContent<HomeContent>(translate, locale, content);
+    experience: "View experience",
+    experienceSince: "Professional experience since 2019",
+    currentRole: "Current role",
+    selectedProjects: "Projects & experiments",
+    projectsIntro: "A look at some of the code and ideas I've explored.",
+    viewProject: "View project",
+    viewAllProjects: "View all projects",
+  },
+  "pt-BR": {
+    title: "Olá, sou Guilherme.",
+    role: "Engenheiro de Software Sênior com foco em backend, APIs e sistemas em nuvem.",
+    intro:
+      "Desenvolvo APIs e sistemas backend com C#/.NET, Node.js e TypeScript, com foco em software fácil de manter e na resolução de problemas reais. C# é uma parte importante do meu trabalho na Stone.",
+    story:
+      "Conheci a programação aos 13 anos, em um curso de web design em Prudentópolis. Aos 17, me mudei para Alegrete para estudar Engenharia de Software na UNIPAMPA. Essa trajetória moldou meu jeito de trabalhar: com curiosidade, colaboração e foco em resolver problemas reais.",
+    contact: "Entre em contato",
+    projects: "Ver projetos",
+    about: "Áreas de atuação",
+    focus: "Engenharia backend · Design de APIs · Sistemas em nuvem",
+    experience: "Ver experiência",
+    experienceSince: "Experiência profissional desde 2019",
+    currentRole: "Cargo atual",
+    selectedProjects: "Projetos e experimentos",
+    projectsIntro: "Alguns exemplos de código e ideias que explorei.",
+    viewProject: "Ver projeto",
+    viewAllProjects: "Ver todos os projetos",
+  },
 };
 
 export default async function Page() {
-  const content = getHomeContent(await getLocale());
+  const locale = await getLocale();
+  const content = homeContent[locale];
+  const currentWork = works.find((work) => !work.endDate);
+  const featuredProjects = projects.filter((project) => project.featured);
 
   return (
     <section className="space-y-12">
@@ -87,7 +108,29 @@ export default async function Page() {
         />
       </div>
 
-      <div className="border-t border-neutral-200 pt-7 dark:border-neutral-800">
+      <div className="grid gap-4 border-y border-neutral-200 py-6 dark:border-neutral-800 sm:grid-cols-2">
+        {currentWork && (
+          <div>
+            <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
+              {content.currentRole}
+            </p>
+            <p className="mt-1 font-medium">
+              {currentWork.role[locale]} · {currentWork.company}
+            </p>
+          </div>
+        )}
+        <div>
+          <p className="font-medium">{content.experienceSince}</p>
+          <Link
+            href="/works"
+            className="mt-1 inline-block text-sm text-sky-700 underline underline-offset-4 hover:text-sky-800 dark:text-sky-300 dark:hover:text-sky-200"
+          >
+            {content.experience} <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </div>
+
+      <div>
         <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
           {content.about}
         </h2>
@@ -97,6 +140,47 @@ export default async function Page() {
         <p className="mt-5 max-w-prose leading-7 text-neutral-600 dark:text-neutral-400">
           {content.story}
         </p>
+      </div>
+
+      <div className="border-t border-neutral-200 pt-7 dark:border-neutral-800">
+        <h2 className="text-2xl font-semibold tracking-tight">
+          {content.selectedProjects}
+        </h2>
+        <p className="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+          {content.projectsIntro}
+        </p>
+        <div className="mt-5 grid gap-4">
+          {featuredProjects.map((project) => (
+            <a
+              key={project.url}
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group rounded-2xl border border-neutral-200 p-5 transition-colors hover:border-sky-600 dark:border-neutral-800 dark:hover:border-sky-400"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="font-semibold tracking-tight">
+                  {project.title[locale]}
+                </h3>
+                <span className="text-sm text-neutral-500 group-hover:text-sky-700 dark:text-neutral-400 dark:group-hover:text-sky-300">
+                  {content.viewProject} <span aria-hidden="true">↗</span>
+                </span>
+              </div>
+              <p className="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+                {project.description[locale]}
+              </p>
+              <div className="mt-4">
+                <TechnologyList technologies={project.technologies} locale={locale} />
+              </div>
+            </a>
+          ))}
+        </div>
+        <Link
+          href="/projects"
+          className="mt-5 inline-block text-sm font-medium text-sky-700 underline underline-offset-4 hover:text-sky-800 dark:text-sky-300 dark:hover:text-sky-200"
+        >
+          {content.viewAllProjects} <span aria-hidden="true">→</span>
+        </Link>
       </div>
     </section>
   );

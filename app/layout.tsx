@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const description =
     locale === "pt-BR"
-      ? "Engenheiro de Software com foco em backend, APIs e sistemas em nuvem."
+      ? "Engenheiro de Software Sênior com foco em backend, APIs e sistemas em nuvem usando C#/.NET, Node.js e TypeScript."
       : metaData.description;
 
   return {
@@ -88,6 +88,8 @@ export default async function RootLayout({
                 "https://www.linkedin.com/in/guilherme-bolfe",
               ],
               knowsAbout: [
+                "C#",
+                ".NET",
                 "Node.js",
                 "TypeScript",
                 "Backend Development",

@@ -16,10 +16,12 @@ export const metaData = {
   name: "Guilherme Bolfe",
   ogImage: "/opengraph-image.png",
   description:
-    "Software Engineer focused on backend development, APIs, and cloud-based systems.",
+    "Senior Software Engineer focused on backend development, APIs, and cloud systems using C#/.NET, Node.js, and TypeScript.",
   keywords: [
     "Software Engineer",
     "Backend Developer",
+    "C#",
+    ".NET",
     "Node.js",
     "TypeScript",
     "API Development",
