@@ -84,7 +84,14 @@ const homeContent: Record<Locale, HomeContent> = {
   },
 };
 
-const publications = [
+const publications: { title: string; language: string; url?: string; venue?: string }[] = [
+  {
+    title:
+      "Empirical insights on the use of large language models in software verification and validation: evidence from the Brazilian IT industry",
+    language: "en",
+    url: "https://link.springer.com/article/10.1007/s10664-026-10971-8",
+    venue: "Empirical Software Engineering · 2026",
+  },
   {
     title: "Um Relato Sobre Fomento da Postura Empreededora em Sala de Aula",
     language: "pt-BR",
@@ -92,6 +99,7 @@ const publications = [
   {
     title: "Thoth: A Web-based Tool to Support Systematic Reviews",
     language: "en",
+    url: "https://doi.org/10.1109/esem.2019.8870160",
   },
   {
     title: "Engenharia Reversa: Transformador de Código C++ para Modelo",
@@ -208,7 +216,23 @@ export default async function Page() {
         <ul className="mt-3 space-y-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
           {publications.map((publication) => (
             <li key={publication.title} lang={publication.language}>
-              {publication.title}
+              {publication.url ? (
+                <a
+                  href={publication.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sky-700 underline underline-offset-4 hover:text-sky-800 dark:text-sky-300 dark:hover:text-sky-200"
+                >
+                  {publication.title} <span aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                publication.title
+              )}
+              {publication.venue && (
+                <span className="block text-neutral-500 dark:text-neutral-400">
+                  {publication.venue}
+                </span>
+              )}
             </li>
           ))}
         </ul>

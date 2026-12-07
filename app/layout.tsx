@@ -20,14 +20,23 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(metaData.baseUrl),
     title: {
-      default: metaData.title,
+      default:
+        locale === "pt-BR"
+          ? `${metaData.name} | Engenheiro de Software Sênior`
+          : `${metaData.name} | Senior Software Engineer`,
       template: `%s | ${metaData.title}`,
     },
     description,
+    alternates: {
+      canonical: "/",
+    },
     keywords: metaData.keywords,
     openGraph: {
       images: metaData.ogImage,
-      title: metaData.title,
+      title:
+        locale === "pt-BR"
+          ? `${metaData.name} | Engenheiro de Software Sênior`
+          : `${metaData.name} | Senior Software Engineer`,
       description,
       url: metaData.baseUrl,
       siteName: metaData.name,

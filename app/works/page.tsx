@@ -1,16 +1,33 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { getLocale } from "../i18n";
 import { TechnologyList } from "../components/technology-list";
 import { works } from "./work-data";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata(
+  _: unknown,
+  parent: ResolvingMetadata
+): Promise<Metadata> {
   const locale = await getLocale();
+  const title = locale === "pt-BR" ? "Experiência" : "Experience";
+  const description =
+    locale === "pt-BR"
+      ? "Experiência profissional de Guilherme Bolfe em engenharia de software."
+      : "Professional software engineering experience of Guilherme Bolfe.";
   return {
-    title: locale === "pt-BR" ? "Experiência" : "Experience",
-    description:
-      locale === "pt-BR"
-        ? "Experiência profissional de Guilherme Bolfe em engenharia de software."
-        : "Professional software engineering experience of Guilherme Bolfe.",
+    title,
+    description,
+    alternates: { canonical: "/works" },
+    openGraph: {
+      ...(await parent).openGraph,
+      title: `${title} | Guilherme Bolfe`,
+      description,
+      url: "/works",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | Guilherme Bolfe`,
+      description,
+    },
   };
 }
 
