@@ -21,6 +21,12 @@ interface HomeContent {
   projectsIntro: string;
   viewProject: string;
   viewAllProjects: string;
+  approach: string;
+  approachDescription: string;
+  education: string;
+  masters: string;
+  bachelor: string;
+  publications: string;
 }
 
 const homeContent: Record<Locale, HomeContent> = {
@@ -42,6 +48,13 @@ const homeContent: Record<Locale, HomeContent> = {
     projectsIntro: "A look at some of the code and ideas I've explored.",
     viewProject: "View project",
     viewAllProjects: "View all projects",
+    approach: "How I work",
+    approachDescription:
+      "I use AI-assisted and spec-driven development in my workflow, including GitHub Copilot and Claude Code, to support documentation, tests, and technical specifications.",
+    education: "Education",
+    masters: "Master's in Software Engineering · UNIPAMPA · In progress since 2025",
+    bachelor: "Bachelor's in Software Engineering · UNIPAMPA · 2016–2019",
+    publications: "Publications",
   },
   "pt-BR": {
     title: "Olá, sou Guilherme.",
@@ -61,8 +74,34 @@ const homeContent: Record<Locale, HomeContent> = {
     projectsIntro: "Alguns exemplos de código e ideias que explorei.",
     viewProject: "Ver projeto",
     viewAllProjects: "Ver todos os projetos",
+    approach: "Como trabalho",
+    approachDescription:
+      "Utilizo desenvolvimento assistido por IA e orientado por especificações, incluindo GitHub Copilot e Claude Code, para apoiar documentação, testes e especificações técnicas.",
+    education: "Formação",
+    masters: "Mestrado em Engenharia de Software · UNIPAMPA · Em andamento desde 2025",
+    bachelor: "Graduação em Engenharia de Software · UNIPAMPA · 2016–2019",
+    publications: "Publicações",
   },
 };
+
+const publications = [
+  {
+    title: "Um Relato Sobre Fomento da Postura Empreededora em Sala de Aula",
+    language: "pt-BR",
+  },
+  {
+    title: "Thoth: A Web-based Tool to Support Systematic Reviews",
+    language: "en",
+  },
+  {
+    title: "Engenharia Reversa: Transformador de Código C++ para Modelo",
+    language: "pt-BR",
+  },
+  {
+    title: "Em Direção à Engenharia Reversa Adaptativa de Binários e Códigos para Modelo",
+    language: "pt-BR",
+  },
+];
 
 export default async function Page() {
   const locale = await getLocale();
@@ -140,6 +179,39 @@ export default async function Page() {
         <p className="mt-5 max-w-prose leading-7 text-neutral-600 dark:text-neutral-400">
           {content.story}
         </p>
+      </div>
+
+      <div className="grid gap-8 border-t border-neutral-200 pt-7 dark:border-neutral-800 sm:grid-cols-2">
+        <div>
+          <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
+            {content.approach}
+          </h2>
+          <p className="mt-3 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+            {content.approachDescription}
+          </p>
+        </div>
+        <div>
+          <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
+            {content.education}
+          </h2>
+          <ul className="mt-3 space-y-3 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+            <li>{content.masters}</li>
+            <li>{content.bachelor}</li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-neutral-200 pt-7 dark:border-neutral-800">
+        <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
+          {content.publications}
+        </h2>
+        <ul className="mt-3 space-y-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+          {publications.map((publication) => (
+            <li key={publication.title} lang={publication.language}>
+              {publication.title}
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="border-t border-neutral-200 pt-7 dark:border-neutral-800">

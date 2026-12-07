@@ -69,9 +69,16 @@ export default async function Works() {
                   : content.present}
               </p>
             </div>
-            <div className="mt-4">
-              <TechnologyList technologies={work.technologies} locale={locale} />
-            </div>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+              {work.highlights.map((highlight) => (
+                <li key={highlight.en}>{highlight[locale]}</li>
+              ))}
+            </ul>
+            {work.technologies.length > 0 && (
+              <div className="mt-4">
+                <TechnologyList technologies={work.technologies} locale={locale} />
+              </div>
+            )}
           </a>
         ))}
       </div>
