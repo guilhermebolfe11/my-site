@@ -1,33 +1,45 @@
-import { metaData } from "../config";
 import Link from "next/link";
 import { ThemeSwitch } from "./theme-switch";
+import type { Locale } from "../i18n";
 
-const navItems: Record<string, { name: string }> = {
-  "/works": { name: "Work Experience" },
-  "/projects": { name: "Projects" },
-};
+const labels = {
+  en: {
+    navigation: "Main navigation",
+    works: "Experience",
+    projects: "Projects",
+  },
+  "pt-BR": {
+    navigation: "Navegação principal",
+    works: "Experiência",
+    projects: "Projetos",
+  },
+} satisfies Record<Locale, { navigation: string; works: string; projects: string }>;
 
-export function Navbar() {
+export function Navbar({ locale }: { locale: Locale }) {
+  const content = labels[locale];
+
   return (
-    <nav className="lg:mb-16 mb-12 py-4">
-      <div className="flex flex-col md:flex-row md:items-center justify-between">
-        <div className="flex items-center">
-          <Link href="/" className="text-[28px] font-semibold tracking-tight">
-            {metaData.title}
-          </Link>
-        </div>
-        <div className="flex flex-row gap-4 mt-6 md:mt-0 md:ml-auto items-center">
-          {Object.entries(navItems).map(([path, { name }]) => (
-            <Link
-              key={path}
-              href={path}
-              className="transition-all hover:text-neutral-800 dark:hover:text-neutral-200 flex align-middle relative"
-            >
-              {name}
-            </Link>
-          ))}
-          <ThemeSwitch />
-        </div>
+    <nav
+      aria-label={content.navigation}
+      className="mb-12 flex flex-col gap-5 py-4 md:mb-16 md:flex-row md:items-center md:justify-between"
+    >
+      <Link href="/" className="text-2xl font-semibold tracking-tight">
+        Guilherme Bolfe
+      </Link>
+      <div className="flex items-center gap-5 text-sm">
+        <Link
+          href="/works"
+          className="text-neutral-600 transition-colors hover:text-black dark:text-neutral-400 dark:hover:text-white"
+        >
+          {content.works}
+        </Link>
+        <Link
+          href="/projects"
+          className="text-neutral-600 transition-colors hover:text-black dark:text-neutral-400 dark:hover:text-white"
+        >
+          {content.projects}
+        </Link>
+        <ThemeSwitch locale={locale} />
       </div>
     </nav>
   );

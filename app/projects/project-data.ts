@@ -1,4 +1,5 @@
-import { IconType } from "react-icons";
+import type { LocalizedText } from "../i18n";
+import type { Technology } from "../types";
 import { FaNodeJs, FaAws } from "react-icons/fa6";
 import {
   SiFastify,
@@ -14,68 +15,84 @@ import {
 import { PiFileCSharp } from "react-icons/pi";
 
 export interface Project {
-  title: string;
-  description: string;
+  title: LocalizedText;
+  description: LocalizedText;
   url: string;
-  stacks: Array<IconType>;
+  technologies: Technology[];
 }
+
 export const projects: Project[] = [
   {
-    description:
-        "Repository with examples of design patterns",
-    title: "Patterns",
+    description: {
+      en: "A collection of software design pattern examples implemented in TypeScript and C#.",
+      "pt-BR": "Exemplos de padrões de projeto de software implementados em TypeScript e C#.",
+    },
+    title: { en: "Patterns", "pt-BR": "Patterns" },
     url: "https://github.com/guilhermebolfe11/patterns",
-    stacks: [
-      SiTypescript,
-      PiFileCSharp
+    technologies: [
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "C#", icon: PiFileCSharp },
     ],
   },
   {
-    description:
-        "Utils to SWE",
-    title: "Utils",
+    description: {
+      en: "A collection of practical utilities for everyday software engineering tasks.",
+      "pt-BR": "Uma coleção de utilitários práticos para tarefas do dia a dia da engenharia de software.",
+    },
+    title: { en: "Utils", "pt-BR": "Utils" },
     url: "https://utils.guilhermebolfe.com.br",
-    stacks: [
-      SiTypescript,
-      SiNextdotjs
+    technologies: [
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Next.js", icon: SiNextdotjs },
     ],
   },
   {
-    description:
-      "Your challenge is to build an API that tracks the number of accesses to website and allows a user to create an account",
-    title: "Challenge 1",
+    description: {
+      en: "An API challenge focused on tracking website visits and supporting user accounts, built with Node.js and AWS.",
+      "pt-BR": "Desafio de API para contabilizar acessos a sites e permitir a criação de contas, usando Node.js e AWS.",
+    },
+    title: {
+      en: "Access Tracking API",
+      "pt-BR": "API de Rastreamento de Acessos",
+    },
     url: "https://github.com/guilhermebolfe11/challenge1",
-    stacks: [
-      SiTypescript,
-      FaNodeJs,
-      FaAws,
-      SiTerraform,
-      SiGithub,
-      SiVitest,
-      SiPnpm,
+    technologies: [
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Node.js", icon: FaNodeJs },
+      { name: "AWS", icon: FaAws },
+      { name: "Terraform", icon: SiTerraform },
+      { name: "GitHub Actions", icon: SiGithub },
+      { name: "Vitest", icon: SiVitest },
+      { name: "pnpm", icon: SiPnpm },
     ],
   },
   {
-    description:
-      "You work for an InsurTech called Waner-On Insurance. The company has been growing exponentially, and its young customer base is demanding more modern and flexible products that better align with current realities.",
-    title: "Challenge 2",
+    description: {
+      en: "A backend challenge for an InsurTech, exploring more modern and flexible insurance products.",
+      "pt-BR": "Desafio backend para uma InsurTech, explorando produtos de seguro mais modernos e flexíveis.",
+    },
+    title: {
+      en: "InsurTech Backend API",
+      "pt-BR": "API Backend para InsurTech",
+    },
     url: "https://github.com/guilhermebolfe11/challenge2",
-    stacks: [
-      SiTypescript,
-      FaNodeJs,
-      SiGithub,
-      SiVitest,
-      SiPnpm,
-      SiPostgresql,
-      SiPrisma,
-      SiFastify
+    technologies: [
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Node.js", icon: FaNodeJs },
+      { name: "Fastify", icon: SiFastify },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "Prisma", icon: SiPrisma },
+      { name: "Vitest", icon: SiVitest },
+      { name: "pnpm", icon: SiPnpm },
     ],
   },
   {
-    description:
-      "This is a typescript version of https://github.com/victorqribeiro/TinyJS",
-    title: "TinyTS",
+    description: {
+      en: "A TypeScript implementation inspired by TinyJS.",
+      "pt-BR": "Uma implementação em TypeScript inspirada no TinyJS.",
+    },
+    title: { en: "TinyTS", "pt-BR": "TinyTS" },
     url: "https://github.com/guilhermebolfe11/TinyTS",
-    stacks: [SiTypescript],
+    technologies: [{ name: "TypeScript", icon: SiTypescript }],
   },
 ];

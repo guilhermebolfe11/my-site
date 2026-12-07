@@ -1,39 +1,62 @@
 import type { Metadata } from "next";
-import React from "react";
+import { getLocale } from "../i18n";
+import { TechnologyList } from "../components/technology-list";
 import { projects } from "./project-data";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description:
-    "Open source projects and personal work by Guilherme Bolfe, Software Engineer.",
-};
-export default function Works() {
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  return {
+    title: locale === "pt-BR" ? "Projetos" : "Projects",
+    description:
+      locale === "pt-BR"
+        ? "Projetos pessoais e de código aberto de Guilherme Bolfe."
+        : "Personal and open-source projects by Guilherme Bolfe.",
+  };
+}
+
+export default async function ProjectsPage() {
+  const locale = await getLocale();
+  const content =
+    locale === "pt-BR"
+      ? {
+          title: "Projetos",
+          intro: "Alguns projetos e experimentos que desenvolvi.",
+          view: "Ver projeto",
+        }
+      : {
+          title: "Projects",
+          intro: "A selection of projects and experiments I've built.",
+          view: "View project",
+        };
+
   return (
     <section>
-      <h1 className="mb-8 text-2xl font-medium tracking-tight">Projects</h1>
-      <div className="space-y-6">
-        {projects.map((project, index) => (
+      <header className="mb-8 space-y-3">
+        <h1 className="text-3xl font-semibold tracking-tight">{content.title}</h1>
+        <p className="text-neutral-600 dark:text-neutral-400">{content.intro}</p>
+      </header>
+      <div className="grid gap-4">
+        {projects.map((project) => (
           <a
-            key={index}
+            key={project.url}
             href={project.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="block group hover:opacity-80 transition-opacity duration-200"
+            className="group rounded-2xl border border-neutral-200 p-5 transition-colors hover:border-sky-600 dark:border-neutral-800 dark:hover:border-sky-400"
           >
-            <div className="flex flex-col">
-              <div className="w-full flex justify-between items-baseline">
-                <span className="text-black dark:text-white font-medium tracking-tight">
-                  {project.title}
-                </span>
-                <div className="flex gap-1">
-                  {project.stacks.map((stack, index) => (
-                    <span key={index}>{React.createElement(stack)}</span>
-                  ))}
-                </div>
-              </div>
-              <p className="prose prose-neutral dark:prose-invert pt-3">
-                {project.description}
-              </p>
+            <div className="flex items-start justify-between gap-4">
+              <h2 className="font-semibold tracking-tight text-neutral-900 dark:text-white">
+                {project.title[locale]}
+              </h2>
+              <span className="shrink-0 text-sm text-neutral-500 transition-colors group-hover:text-sky-700 dark:text-neutral-400 dark:group-hover:text-sky-300">
+                {content.view} <span aria-hidden="true">↗</span>
+              </span>
+            </div>
+            <p className="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+              {project.description[locale]}
+            </p>
+            <div className="mt-4">
+              <TechnologyList technologies={project.technologies} locale={locale} />
             </div>
           </a>
         ))}

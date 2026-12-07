@@ -1,40 +1,76 @@
 import type { Metadata } from "next";
-import React from "react";
+import { getLocale } from "../i18n";
+import { TechnologyList } from "../components/technology-list";
 import { works } from "./work-data";
 
-export const metadata: Metadata = {
-  title: "Work Experience",
-  description:
-    "Professional work experience of Guilherme Bolfe, Software Engineer specializing in backend development.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  return {
+    title: locale === "pt-BR" ? "Experiência" : "Experience",
+    description:
+      locale === "pt-BR"
+        ? "Experiência profissional de Guilherme Bolfe em engenharia de software."
+        : "Professional software engineering experience of Guilherme Bolfe.",
+  };
+}
 
-export default function Works() {
+function formatMonth(date: string, locale: string) {
+  const [year, month] = date.split("-").map(Number);
+  return new Intl.DateTimeFormat(locale, {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(year, month - 1, 1)));
+}
+
+export default async function Works() {
+  const locale = await getLocale();
+  const content =
+    locale === "pt-BR"
+      ? {
+          title: "Experiência",
+          intro: "Minha trajetória profissional em engenharia de software.",
+          present: "Atual",
+        }
+      : {
+          title: "Experience",
+          intro: "My professional journey in software engineering.",
+          present: "Present",
+        };
+
   return (
     <section>
-      <h1 className="mb-8 text-2xl font-medium tracking-tight">Work Experience</h1>
-      <div className="space-y-6">
-        {works.map((work, index) => (
+      <header className="mb-8 space-y-3">
+        <h1 className="text-3xl font-semibold tracking-tight">{content.title}</h1>
+        <p className="text-neutral-600 dark:text-neutral-400">{content.intro}</p>
+      </header>
+      <div className="grid gap-4">
+        {works.map((work) => (
           <a
-            key={index}
+            key={`${work.company}-${work.startDate}`}
             href={work.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="block group hover:opacity-80 transition-opacity duration-200"
+            className="group rounded-2xl border border-neutral-200 p-5 transition-colors hover:border-sky-600 dark:border-neutral-800 dark:hover:border-sky-400"
           >
-            <div className="flex flex-col">
-              <div className="w-full flex justify-between items-baseline">
-                <span className="text-black dark:text-white font-medium tracking-tight">
-                  {work.title}
-                </span>
-                <div className="flex gap-1">
-                  {work.stacks.map((stack, index) => (
-                    <span key={index}>{React.createElement(stack)}</span>
-                  ))}
-                </div>
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <h2 className="font-semibold tracking-tight text-neutral-900 dark:text-white">
+                  {work.role[locale]}
+                </h2>
+                <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+                  {work.company}
+                </p>
               </div>
-              <span className="text-gray-500 dark:text-gray-400 text-sm">
-                {work.startDate} - {work.endDate}
-              </span>
+              <p className="text-sm text-neutral-500 dark:text-neutral-400">
+                {formatMonth(work.startDate, locale)} –{" "}
+                {work.endDate
+                  ? formatMonth(work.endDate, locale)
+                  : content.present}
+              </p>
+            </div>
+            <div className="mt-4">
+              <TechnologyList technologies={work.technologies} locale={locale} />
             </div>
           </a>
         ))}

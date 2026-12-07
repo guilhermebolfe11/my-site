@@ -3,14 +3,11 @@ export function getContent<T>(
   locale: string,
   content: T
 ): T {
-  if (Object.keys(translate).includes(locale)) {
-    return {
-      ...content,
-      ...translate[locale],
-    };
-  }
-
-  return content;
+  const localeKey = locale.toLowerCase().startsWith("pt") ? "pt-BR" : "en";
+  return {
+    ...content,
+    ...translate[localeKey],
+  };
 }
 
 export const metaData = {
@@ -19,7 +16,7 @@ export const metaData = {
   name: "Guilherme Bolfe",
   ogImage: "/opengraph-image.png",
   description:
-    "Software Engineer specializing in backend development with Node.js, TypeScript, and cloud-based systems. Passionate about building robust APIs and scalable architectures.",
+    "Software Engineer focused on backend development, APIs, and cloud-based systems.",
   keywords: [
     "Software Engineer",
     "Backend Developer",

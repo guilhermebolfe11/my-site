@@ -5,56 +5,73 @@ import Footer from "./components/footer";
 import { Navbar } from "./components/nav";
 import { ThemeProvider } from "./components/theme-switch";
 import { metaData } from "./config";
+import { getLocale } from "./i18n";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./global.css";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(metaData.baseUrl),
-  title: {
-    default: metaData.title,
-    template: `%s | ${metaData.title}`,
-  },
-  description: metaData.description,
-  keywords: metaData.keywords,
-  openGraph: {
-    images: metaData.ogImage,
-    title: metaData.title,
-    description: metaData.description,
-    url: metaData.baseUrl,
-    siteName: metaData.name,
-    locale: "en_US",
-    type: "website",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const description =
+    locale === "pt-BR"
+      ? "Engenheiro de Software com foco em backend, APIs e sistemas em nuvem."
+      : metaData.description;
+
+  return {
+    metadataBase: new URL(metaData.baseUrl),
+    title: {
+      default: metaData.title,
+      template: `%s | ${metaData.title}`,
+    },
+    description,
+    keywords: metaData.keywords,
+    openGraph: {
+      images: metaData.ogImage,
+      title: metaData.title,
+      description,
+      url: metaData.baseUrl,
+      siteName: metaData.name,
+      locale: locale === "pt-BR" ? "pt_BR" : "en_US",
+      type: "website",
+    },
+    robots: {
       index: true,
       follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
     },
-  },
-  twitter: {
-    title: metaData.name,
-    card: "summary_large_image",
-  },
-  icons: {
-    icon: "/favicon.ico",
-  },
-};
+    twitter: {
+      title: metaData.name,
+      description,
+      card: "summary_large_image",
+    },
+    icons: {
+      icon: "/favicon.ico",
+    },
+  };
+}
 
-const cx = (...classes: (string | undefined | null | false)[]) => classes.filter(Boolean).join(" ");
+const cx = (...classes: (string | undefined | null | false)[]) =>
+  classes.filter(Boolean).join(" ");
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const locale = await getLocale();
+
   return (
-    <html lang="en" suppressHydrationWarning className={cx(GeistSans.variable, GeistMono.variable)}>
+    <html
+      lang={locale}
+      suppressHydrationWarning
+      className={cx(GeistSans.variable, GeistMono.variable)}
+    >
       <head>
         <script
           type="application/ld+json"
@@ -82,7 +99,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased flex flex-col items-center justify-center mx-auto mt-2 lg:mt-8 mb-20 lg:mb-40">
+      <body className="antialiased mx-auto mt-2 mb-20 flex flex-col items-center justify-center lg:mt-8 lg:mb-40">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-white focus:dark:bg-neutral-900 focus:text-black focus:dark:text-white focus:rounded focus:shadow-lg"
@@ -95,10 +112,13 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <main id="main-content" className="flex-auto min-w-0 mt-2 md:mt-6 flex flex-col px-6 sm:px-4 md:px-0 max-w-160 w-full">
-            <Navbar />
+          <main
+            id="main-content"
+            className="mt-2 flex w-full min-w-0 max-w-160 flex-auto flex-col px-6 md:mt-6 md:px-0 sm:px-4"
+          >
+            <Navbar locale={locale} />
             {children}
-            <Footer />
+            <Footer locale={locale} />
           </main>
         </ThemeProvider>
         <Analytics />

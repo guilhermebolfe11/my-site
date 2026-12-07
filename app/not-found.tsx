@@ -1,5 +1,5 @@
-import getUserLocale from "get-user-locale";
 import { getContent } from "./config";
+import { getLocale } from "./i18n";
 
 interface NotFoundContent {
   title: string;
@@ -22,8 +22,8 @@ const getNotFoundContent = (locale: string) => {
   return getContent<NotFoundContent>(translate, locale, content);
 };
 
-export default function NotFound() {
-  const content = getNotFoundContent(getUserLocale());
+export default async function NotFound() {
+  const content = getNotFoundContent(await getLocale());
   return (
     <section>
       <h1 className="font-medium text-2xl mb-8 tracking-tight">
